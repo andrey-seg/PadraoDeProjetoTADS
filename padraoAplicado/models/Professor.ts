@@ -1,26 +1,20 @@
 import { GerarId } from "../common/GerarId";
 import { StatusProfessor } from "../enums/StatusProfessor";
 import { IProfessor } from "../interfaces/IProfessor";
-import { IEstadoProfessor } from "../interfaces/IEstadoProfessor";
-import { EstadoProfessor } from "../states/EstadoProfessor";
 
 export class Professor implements IProfessor {
 
     private __id: string;
-    private __estado: IEstadoProfessor;
+    private __estado: StatusProfessor;
     private __nome: string;
     private __tutoria: string[];
 
     constructor(nome: string) {
 
         this.__id = GerarId(nome);
-        this.__estado = new EstadoProfessor(); // estado inicial
+        this.__estado = StatusProfessor.PROFESSOR; // estado inicial
         this.__nome = nome;
         this.__tutoria = [];
-    }
-
-    setEstado(estado: IEstadoProfessor): void {
-        this.__estado = estado;
     }
 
     getId(): string {
@@ -28,7 +22,7 @@ export class Professor implements IProfessor {
     }
 
     getStatus(): StatusProfessor {
-        return this.__estado.getStatus();
+        return this.__estado;
     }
 
     getNome(): string {
@@ -45,16 +39,30 @@ export class Professor implements IProfessor {
         return true;
     }
 
-    // delega ao estado atual — sem if
     promoverAProfessor(): boolean {
-        return this.__estado.promoverAProfessor(this);
+        if(this.__estado === StatusProfessor.PROFESSOR){
+            return false;
+        }
+
+        this.__estado = StatusProfessor.PROFESSOR;
+        return true;
     }
 
     promoverACordenador(): boolean {
-        return this.__estado.promoverACordenador(this);
+        if(this.__estado === StatusProfessor.COORDENADOR){
+            return false;
+        }
+
+        this.__estado = StatusProfessor.COORDENADOR;
+        return true;
     }
 
     promoverADiretor(): boolean {
-        return this.__estado.promoverADiretor(this);
+        if(this.__estado === StatusProfessor.DIRETOR){
+            return false;
+        }
+
+        this.__estado = StatusProfessor.DIRETOR;
+        return true;
     }
 }

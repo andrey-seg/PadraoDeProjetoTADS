@@ -3,8 +3,6 @@ import { StatusProfessor } from "../enums/StatusProfessor";
 export interface IProfessor{
 
     getId(): string;
-
-    getStatus(): StatusProfessor;
     
     getNome(): string;
 

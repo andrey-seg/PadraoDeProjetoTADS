@@ -1,26 +1,38 @@
 import { StatusProfessor } from "../enums/StatusProfessor";
 import { IEstadoProfessor } from "../interfaces/IEstadoProfessor";
-import type { Professor } from "../models/Professor";
-import { EstadoProfessor } from "./EstadoProfessor";
-import { EstadoDiretor } from "./EstadoDiretor";
 
 export class EstadoCoordenador implements IEstadoProfessor {
 
+    private __estado: StatusProfessor = StatusProfessor.COORDENADOR;
+
     getStatus(): StatusProfessor {
-        return StatusProfessor.COORDENADOR;
+        return this.__estado;
     }
 
-    promoverAProfessor(professor: Professor): boolean {
-        professor.setEstado(new EstadoProfessor());
+    promoverAProfessor(): boolean {
+        if(this.__estado === StatusProfessor.PROFESSOR){
+            return false;
+        }
+
+        this.__estado = StatusProfessor.PROFESSOR;
         return true;
     }
 
-    promoverACordenador(_professor: Professor): boolean {
-        return false; // já é coordenador
+    promoverACordenador(): boolean {
+        if(this.__estado === StatusProfessor.COORDENADOR){
+            return false;
+        }
+
+        this.__estado = StatusProfessor.COORDENADOR;
+        return true;
     }
 
-    promoverADiretor(professor: Professor): boolean {
-        professor.setEstado(new EstadoDiretor());
+    promoverADiretor(): boolean {
+        if(this.__estado === StatusProfessor.DIRETOR){
+            return false;
+        }
+
+        this.__estado = StatusProfessor.DIRETOR;
         return true;
     }
 }
