@@ -1,0 +1,11 @@
+Video YouTube (PT-BR, PHP):
+https://www.youtube.com/watch?v=OrCgWzpNszk
+
+Video YouTube (EN-US, TypeScript):
+https://www.youtube.com/watch?v=gMyRtqwxr10
+
+Site - Refactoring.Guru, padrao State (PT-BR):
+https://refactoring.guru/pt-br/design-patterns/state
+
+Site - Refactoring.Guru, exemplo em TypeScript:
+https://refactoring.guru/pt-br/design-patterns/state/typescript/example
